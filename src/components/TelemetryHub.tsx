@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, Clock, Terminal, Zap } from 'lucide-react';
 
+const BRAILLE_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+
 export const TelemetryHub: React.FC = () => {
   const [currentTime, setCurrentTime] = useState<string>('');
   const [latency, setLatency] = useState<number>(24);
+  const [spinIdx, setSpinIdx] = useState<number>(0);
 
   useEffect(() => {
     const updateTime = () => {
@@ -20,6 +23,9 @@ export const TelemetryHub: React.FC = () => {
 
     updateTime();
     const interval = setInterval(updateTime, 1000);
+    const spinInterval = setInterval(() => {
+      setSpinIdx((prev) => (prev + 1) % BRAILLE_FRAMES.length);
+    }, 100);
 
     // Subtle realistic ping jitter for live edge telemetry
     const pingInterval = setInterval(() => {
@@ -28,6 +34,7 @@ export const TelemetryHub: React.FC = () => {
 
     return () => {
       clearInterval(interval);
+      clearInterval(spinInterval);
       clearInterval(pingInterval);
     };
   }, []);
@@ -49,12 +56,15 @@ export const TelemetryHub: React.FC = () => {
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight">
-                Live Systems Telemetry
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                <span>Live Node Status</span>
+                <span className="font-mono text-xs text-blue-600 dark:text-cyan-400" aria-hidden="true">
+                  {BRAILLE_FRAMES[spinIdx]}
+                </span>
               </h3>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Real-time node diagnostics and local timezone sync.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+              ├─ IST clock sync &amp; direct reply window
             </p>
           </div>
         </div>

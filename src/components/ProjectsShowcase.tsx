@@ -14,15 +14,15 @@ export const ProjectsShowcase: React.FC = () => {
       <div className="w-full max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
             <FolderGit2 className="w-3.5 h-3.5" />
-            <span>Selected Work</span>
+            <span>// 02. Selected Work</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Featured Projects
+            Shipped Software
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm md:text-base mt-1">
-            Real-world systems, protocols, and developer tools built with a focus on performance and reliability.
+            Tools, Android apps, and protocols I&apos;ve built and shipped — from mobile IDEs to multi-agent relays.
           </p>
         </div>
 
@@ -44,8 +44,11 @@ export const ProjectsShowcase: React.FC = () => {
                 <div>
                   {/* Header & Direct Links */}
                   <div className="flex items-start justify-between gap-3 mb-2.5 sm:mb-3">
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-                      {project.name}
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-baseline gap-2">
+                      <span className="font-mono text-xs text-blue-600 dark:text-cyan-400 font-semibold">
+                        [{String(idx + 1).padStart(2, '0')}]
+                      </span>
+                      <span>{project.name}</span>
                     </h3>
 
                     <div className="flex items-center gap-1.5 shrink-0">

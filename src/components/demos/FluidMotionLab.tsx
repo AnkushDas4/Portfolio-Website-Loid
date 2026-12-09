@@ -15,15 +15,15 @@ export const FluidMotionLab: React.FC = () => {
       <div className="w-full max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Interactive Physics & Motion</span>
+            <span>// 03. Motion Sandbox</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Fluid &amp; Anime.js Lab
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm md:text-base mt-1 max-w-2xl">
-            Real-time GPU Navier-Stokes fluid dynamics, Anime.js v5 staggered grid ripples, vector morphing, and SVG gooey metaball physics.
+            Interactive WebGL fluid shader, Anime.js v5 grid ripples, SVG path morphing, and gooey metaballs — click or drag around.
           </p>
         </div>
 

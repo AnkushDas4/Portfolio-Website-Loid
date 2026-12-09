@@ -9,15 +9,15 @@ export const ExperienceTimeline: React.FC = () => {
       <div className="w-full max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
             <Briefcase className="w-3.5 h-3.5" />
-            <span>Career & Work History</span>
+            <span>// 01. Experience</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Experience
+            Where I&apos;ve Built
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm md:text-base mt-1">
-            Previous and current roles in software engineering, architecture, and open-source systems.
+            Roles across Sednium Technologies and independent open-source work.
           </p>
         </div>
 

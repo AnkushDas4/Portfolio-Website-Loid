@@ -38,8 +38,8 @@ export interface SkillCategory {
 export const PORTFOLIO_DATA = {
   personal: {
     name: "Ankush Das",
-    title: "Full-Stack Developer & Systems Enthusiast",
-    bio: "I build responsive web applications, robust backend services, and developer tooling. Passionate about clean code, Linux systems, and open-source.",
+    title: "Full-Stack & Systems Engineer",
+    bio: "Started writing and compiling code on a phone in Termux. Now I build fast web apps, Android tools, and backend systems at Sednium — keeping things lean and close to the metal.",
     location: "West Bengal, India",
     timezone: "UTC+5:30 (IST)",
     email: "loid@sednium.com",
@@ -62,11 +62,11 @@ export const PORTFOLIO_DATA = {
       companyUrl: "https://www.sednium.com",
       period: "Jan 20, 2024 – Present",
       location: "Remote / West Bengal, India",
-      description: "Co-founded Sednium Technologies (created on January 20, 2024) focusing on decentralized communication protocols, developer productivity tools, and edge infrastructure.",
+      description: "Co-founded Sednium on Jan 20, 2024 with Bhoid. I lead backend architecture, Android tooling, and our zero-knowledge messaging and developer tools.",
       achievements: [
-        "Architected and deployed high-performance distributed systems in Go and Node.js with sub-millisecond routing efficiency.",
-        "Engineered the Onyx encrypted P2P messaging protocol with end-to-end local-first cryptographic storage.",
-        "Built automated CI/CD deployment workflows and containerized production microservices with Docker."
+        "Built distributed backend services in Go and Node.js that stay fast under real load.",
+        "Co-authored the Onyx / S.H.I.E.L.D. messaging protocol with local-first encrypted storage.",
+        "Automated our Docker builds and CI/CD pipelines so releases ship cleanly."
       ],
       tech: ["Go", "TypeScript", "React", "Node.js", "Docker", "eBPF", "libp2p", "PostgreSQL"]
     },
@@ -76,11 +76,11 @@ export const PORTFOLIO_DATA = {
       company: "Independent / Open Source",
       period: "2022 – 2024",
       location: "West Bengal, India",
-      description: "Built open-source developer tooling, mobile-native applications, and responsive web platforms under strict hardware and performance constraints.",
+      description: "Built open-source CLI tools, Android apps, and web interfaces — mostly on tight hardware where every megabyte of RAM mattered.",
       achievements: [
-        "Authored mobile development workflows and native compilation pipelines on Android Linux subsystems.",
-        "Built responsive frontends with React, Vite, and Tailwind CSS focusing on accessibility and fast load times.",
-        "Contributed to open-source developer tools, CLI utilities, and cryptographic libraries."
+        "Set up native compilation workflows inside Android Linux subsystems (Termux).",
+        "Shipped React, Vite, and Tailwind frontends focused on speed and keyboard accessibility.",
+        "Published open-source developer tools, small utilities, and crypto experiments."
       ],
       tech: ["TypeScript", "React", "Kotlin", "Tailwind CSS", "Linux Shell", "Git", "REST APIs"]
     }
@@ -90,8 +90,8 @@ export const PORTFOLIO_DATA = {
     {
       id: "onyxchat",
       name: "OnyxChat",
-      tagline: "Zero-knowledge encrypted messaging client.",
-      description: "A local-first Android chat application built on the S.H.I.E.L.D. protocol, featuring stateless routing and hardware-backed storage.",
+      tagline: "Zero-knowledge encrypted Android messenger.",
+      description: "An Android chat app built on S.H.I.E.L.D. Keys stay in your phone's hardware keystore, and messages pass through stateless edge functions without sitting on a server.",
       highlights: [
         "Stateless message routing via Vercel Edge Functions with zero data retention.",
         "Local-first SQLite database encrypted with AES-256-GCM via the Android Keystore.",
@@ -129,8 +129,8 @@ export const PORTFOLIO_DATA = {
     {
       id: "blade-launcher",
       name: "Blade Launcher",
-      tagline: "Next-generation mobile launcher for Minecraft: Java Edition on Android.",
-      description: "A refined, portrait-first Minecraft Java Edition client for Android engineered with isolated Java 8–26 runtimes, multi-renderer graphics pipeline, and dual Microsoft/offline accounts.",
+      tagline: "Portrait-first Minecraft: Java Edition launcher for Android.",
+      description: "Runs isolated Java 8–26 runtimes and Vulkan/GL4ES renderers in a split-process sandbox so heavy modpacks don't crash the launcher UI.",
       highlights: [
         "Ergonomic vertical portrait UX with rapid launch controls anchored in the thumb zone.",
         "Hardware-accelerated Vulkan (Zink / Turnip / VirGL) and NG-GL4ES render backends for 60+ FPS gameplay.",
@@ -210,8 +210,8 @@ export const PORTFOLIO_DATA = {
     {
       id: "kryptonide",
       name: "KryptonIDE",
-      tagline: "Native Android integrated development environment.",
-      description: "A lightweight, touch-optimized environment designed to write, parse, and compile code directly on mobile devices.",
+      tagline: "Native Android code editor & terminal.",
+      description: "Built with Kotlin and Jetpack Compose so you can actually edit, parse with Tree-sitter, and compile code on a phone without bogging down.",
       highlights: [
         "Built natively using Kotlin and Jetpack Compose.",
         "Features incremental syntax parsing and an integrated PTY terminal bridge.",
@@ -249,8 +249,8 @@ export const PORTFOLIO_DATA = {
     {
       id: "xenon-browser",
       name: "Xenon Browser",
-      tagline: "High-performance Android browser with React 19 UI & Rust core.",
-      description: "A fast, memory-efficient mobile web browser for Android engineered with a fluid React 19 glassmorphic interface, compiled Rust core scraper/engine, and a zero-RAM recycler Kotlin host.",
+      tagline: "Fast Android browser with a React 19 UI & Rust core.",
+      description: "Pairs a fluid React 19 start page with a compiled Rust scraper/parser and a Kotlin host that aggressively clears background tab RAM.",
       highlights: [
         "Glassmorphic 120 FPS start page with responsive quick-dial cards and tab management.",
         "Native Rust core backend for lightning-fast scraping, stream ingestion, and content parsing.",
@@ -289,8 +289,8 @@ export const PORTFOLIO_DATA = {
     {
       id: "sednium-cowork",
       name: "Sednium CoWork",
-      tagline: "Multi-agent pair programming relay and live mobile coordination dashboard.",
-      description: "A real-time pair programming environment connecting 1 human, 1 phone, and multiple autonomous AI agents (Antigravity, Claude, Cursor, Windsurf) with advisory file locks, git handoffs, and a mobile-first live dashboard.",
+      tagline: "Coordinate multiple AI coding agents from one phone.",
+      description: "Connects Antigravity, Claude, Cursor, and Windsurf across machines with advisory file locks, git handoffs, and a live mobile dashboard.",
       highlights: [
         "Advisory file locking protocol preventing merge conflicts and race conditions across multiple AI agents.",
         "Real-time mobile-first dashboard hosted at cowork.sednium.com with instant room code invites.",
@@ -387,9 +387,9 @@ export const PORTFOLIO_DATA = {
 
   about: {
     paragraphs: [
-      "I'm a full-stack developer and systems engineer based in West Bengal, India. My journey into software development started with a strong curiosity for how computers and networks operate under the hood.",
-      "Having built applications and compiled large codebases directly on mobile Linux environments early on, I developed a strong appreciation for writing lean, efficient, and well-structured code without unnecessary bloat.",
-      "Today, as Co-Founder & CTO at Sednium Technologies (created on January 20, 2024), I work across the entire stack—from building clean, accessible web interfaces in React and TypeScript to architecting high-performance backend services in Go and Node.js."
+      "I got into software by poking at Linux internals and figuring out how networks actually move bytes under the hood.",
+      "Early on, I built and compiled projects directly on Android inside Termux. Working with limited RAM and CPU taught me to hate bloat and write code that stays small and predictable.",
+      "Now, as Co-Founder & CTO at Sednium Technologies (started Jan 20, 2024), I jump between React/TypeScript interfaces, Rust/Kotlin Android tools, and Go/Node backends — whatever gets the job done cleanly."
     ]
   }
 };
