@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { animate, createTimeline, stagger, svg } from 'animejs';
-import { ArrowRight, Droplets, Github, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowRight, Github, Mail, MapPin, Send } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 
@@ -19,10 +19,6 @@ export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
   const underlineRef = useRef<SVGPathElement>(null);
   const [roleIndex, setRoleIndex] = useState(0);
-  const [fluidEnabled, setFluidEnabled] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
 
   useEffect(() => {
     const prefersReduced =
@@ -69,34 +65,20 @@ export const Hero: React.FC = () => {
   return (
     <section
       ref={heroRef}
-      className="pt-16 sm:pt-24 md:pt-28 pb-6 sm:pb-8 relative w-full rounded-3xl overflow-hidden"
+      className="pt-10 sm:pt-14 md:pt-16 pb-4 sm:pb-6 relative w-full rounded-3xl overflow-hidden"
     >
       {/* Subtle Interactive WebGL Fluid Backdrop */}
       <Suspense fallback={null}>
-        <FluidHeroBackdrop enabled={fluidEnabled} />
+        <FluidHeroBackdrop enabled={true} />
       </Suspense>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-start gap-4 sm:gap-5 pointer-events-none">
-        {/* [1] Status Badge & Fluid Toggle */}
-        <div className="hero-stagger w-full flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+        {/* [1] Status Badge */}
+        <div className="hero-stagger w-full flex items-center pointer-events-auto">
           <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm text-slate-700 dark:text-slate-300">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span className="truncate">~/loid.sednium.com • online</span>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setFluidEnabled((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border backdrop-blur-sm transition-colors cursor-pointer ${
-              fluidEnabled
-                ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20'
-                : 'border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-            }`}
-            title="Toggle WebGL fluid background"
-          >
-            <Droplets className="w-3.5 h-3.5 shrink-0" />
-            <span>Fluid: {fluidEnabled ? 'ON' : 'OFF'}</span>
-          </button>
         </div>
 
         {/* [2] Main Heading with Hand-Drawn SVG Underline */}

@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TelemetryHub } from './components/TelemetryHub';
@@ -10,8 +10,6 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { SpotlightGrid } from './components/SpotlightGrid';
 import { CustomCursor } from './components/CustomCursor';
-
-const FluidMotionLab = React.lazy(() => import('./components/demos/FluidMotionLab'));
 
 export const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -51,9 +49,6 @@ export const App: React.FC = () => {
         <TelemetryHub />
         <ExperienceTimeline />
         <ProjectsShowcase />
-        <Suspense fallback={<div className="h-40 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 animate-pulse bg-slate-100/50 dark:bg-slate-900/30" />}>
-          <FluidMotionLab />
-        </Suspense>
         <SkillsSection />
         <AboutSection />
         <ContactSection />
