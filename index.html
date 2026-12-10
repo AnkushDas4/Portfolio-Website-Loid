@@ -67,62 +67,7 @@
     <link rel="robots" href="/robots.txt" />
     <link rel="author" href="/ai.txt" />
 
-    <!-- Structured data: Primary Person Entity & Disambiguation -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://loid.sednium.com/#person",
-      "name": "Ankush Das",
-      "additionalName": "Loid",
-      "alternateName": [
-        "Loid",
-        "Loid (Ankush Das)",
-        "Loid Sednium",
-        "Loid developer",
-        "Løid",
-        "AnkushDas4"
-      ],
-      "jobTitle": "Chief Technology Officer",
-      "description": "Loid (Ankush Das) is a software engineer, Android & Rust developer, and Co-Founder & CTO at Sednium Technologies in West Bengal, India. Co-author of SHIELD Protocol and builder of OnyxChat, Sednicon, and Kryptonide.",
-      "disambiguatingDescription": "Real-world software developer, Android & Rust engineer, and Co-Founder & Chief Technology Officer (CTO) at Sednium Technologies in Burdwan, West Bengal, India — distinct from fictional anime character Loid Forger. Known online and in open-source engineering as Loid.",
-      "mainEntityOfPage": "https://loid.sednium.com/",
-      "worksFor": {
-        "@type": "Organization",
-        "@id": "https://sednium.com/#organization",
-        "name": "Sednium Technologies",
-        "url": "https://sednium.com",
-        "foundingDate": "2024-01-20",
-        "logo": "https://loid.sednium.com/sednium-logo.png"
-      },
-      "url": "https://loid.sednium.com/",
-      "email": "mailto:loid@sednium.com",
-      "image": "https://loid.sednium.com/og-image.png",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Burdwan",
-        "addressRegion": "West Bengal",
-        "addressCountry": "IN"
-      },
-      "knowsAbout": [
-        "Android Development",
-        "Rust",
-        "Kotlin",
-        "Jetpack Compose",
-        "Post-Quantum Cryptography",
-        "Offline-First Architecture",
-        "Distributed Systems"
-      ],
-      "sameAs": [
-        "https://loid.sednium.com/",
-        "https://github.com/AnkushDas4",
-        "https://sednium.com",
-        "https://t.me/ankushdas4"
-      ]
-    }
-    </script>
-
-    <!-- Structured data: Website, ProfilePage, Projects, & Disambiguation FAQ -->
+    <!-- Structured data: Unified Website, ProfilePage (with nested Person mainEntity), FAQ, & Projects -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -150,11 +95,58 @@
           "url": "https://loid.sednium.com/",
           "name": "Loid (Ankush Das) — CTO at Sednium Technologies | Android & Rust Developer",
           "headline": "Loid (Ankush Das) — Official Software Engineer & CTO Portfolio",
-          "about": {
-            "@id": "https://loid.sednium.com/#person"
+          "dateCreated": "2024-01-20T00:00:00+05:30",
+          "dateModified": "2026-12-10T00:00:00+05:30",
+          "isPartOf": {
+            "@id": "https://loid.sednium.com/#website"
           },
           "mainEntity": {
-            "@id": "https://loid.sednium.com/#person"
+            "@type": "Person",
+            "@id": "https://loid.sednium.com/#person",
+            "name": "Ankush Das",
+            "additionalName": "Loid",
+            "alternateName": [
+              "Loid",
+              "Loid (Ankush Das)",
+              "Loid Sednium",
+              "Loid developer",
+              "Løid",
+              "AnkushDas4"
+            ],
+            "jobTitle": "Chief Technology Officer",
+            "description": "Loid (Ankush Das) is a software engineer, Android & Rust developer, and Co-Founder & CTO at Sednium Technologies in West Bengal, India. Co-author of SHIELD Protocol and builder of OnyxChat, Sednicon, and Kryptonide.",
+            "disambiguatingDescription": "Real-world software developer, Android & Rust engineer, and Co-Founder & Chief Technology Officer (CTO) at Sednium Technologies in Burdwan, West Bengal, India — distinct from fictional anime character Loid Forger. Known online and in open-source engineering as Loid.",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://sednium.com/#organization",
+              "name": "Sednium Technologies",
+              "url": "https://sednium.com",
+              "foundingDate": "2024-01-20",
+              "logo": "https://loid.sednium.com/sednium-logo.png"
+            },
+            "url": "https://loid.sednium.com/",
+            "email": "mailto:loid@sednium.com",
+            "image": "https://loid.sednium.com/og-image.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Burdwan",
+              "addressRegion": "West Bengal",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "Android Development",
+              "Rust",
+              "Kotlin",
+              "Jetpack Compose",
+              "Post-Quantum Cryptography",
+              "Offline-First Architecture",
+              "Distributed Systems"
+            ],
+            "sameAs": [
+              "https://github.com/AnkushDas4",
+              "https://sednium.com",
+              "https://t.me/ankushdas4"
+            ]
           }
         },
         {
@@ -174,7 +166,7 @@
               "name": "What software and open-source projects has Loid built?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Loid built OnyxChat, co-authored the post-quantum SHIELD Protocol, and created KryptonIDE (Android mobile IDE), Sednicon (200,000+ icon API), Blade Launcher, and Sednium CoWork."
+                "text": "Loid built OnyxChat, co-authored the post-quantum SHIELD Protocol, and created Kryptonide (Android mobile IDE), Sednicon (200,000+ icon API), Blade Launcher, and Sednium CoWork."
               }
             },
             {

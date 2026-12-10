@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { getSkillProficiency, SKILL_PERCENTAGES } from './skillProficiency';
 import { getExternalLinkProps, isValidHttpUrl } from './projectLinks';
@@ -62,4 +64,26 @@ test('Kryptonide project card uses lowercase ide branding', () => {
   assert.equal(kryptonide.name, 'Kryptonide');
   assert.match(kryptonide.description, /\bKryptonide\b/);
   assert.equal(kryptonide.description.includes('KryptonIDE'), false);
+});
+
+test('index.html JSON-LD validates ProfilePage mainEntity without mainEntityOfPage', () => {
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const matches = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)];
+  assert.equal(matches.length, 1, 'Expected a single unified JSON-LD script block');
+
+  const rawJson = matches[0][1];
+  assert.equal(rawJson.includes('mainEntityOfPage'), false, 'JSON-LD must not include unrecognised mainEntityOfPage');
+
+  const parsed = JSON.parse(rawJson) as { '@graph': Array<Record<string, unknown>> };
+  assert.ok(Array.isArray(parsed['@graph']), 'Expected @graph array');
+
+  const profilePage = parsed['@graph'].find((node) => node['@type'] === 'ProfilePage');
+  assert.ok(profilePage, 'ProfilePage node is required');
+
+  const mainEntity = profilePage.mainEntity as Record<string, unknown> | undefined;
+  assert.ok(mainEntity, 'ProfilePage must contain inline mainEntity');
+  assert.equal(mainEntity['@type'], 'Person');
+  assert.equal(mainEntity.name, 'Ankush Das');
+  assert.equal(mainEntity['@id'], 'https://loid.sednium.com/#person');
+  assert.equal('mainEntityOfPage' in mainEntity, false);
 });
