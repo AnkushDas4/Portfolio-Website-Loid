@@ -1,135 +1,63 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 interface GyroTiltCardProps {
   children: React.ReactNode;
   className?: string;
   maxTilt?: number;
-  enableHapticSquish?: boolean;
 }
 
 export const GyroTiltCard: React.FC<GyroTiltCardProps> = ({
   children,
   className = '',
-  maxTilt = 8,
-  enableHapticSquish = true,
+  maxTilt = 4,
 }) => {
-  const [hasGyro, setHasGyro] = useState<boolean>(false);
-  const [isSupported, setIsSupported] = useState<boolean>(true);
-  const [isPressed, setIsPressed] = useState<boolean>(false);
+  const rafRef = useRef<number | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
 
-  const touchStartPos = useRef<{ x: number; y: number } | null>(null);
+  const rawBeta = useMotionValue(0);
+  const rawGamma = useMotionValue(0);
 
-  const rawBeta = useMotionValue(0);  // Front-to-back tilt (-180 to 180)
-  const rawGamma = useMotionValue(0); // Left-to-right tilt (-90 to 90)
+  const springBeta = useSpring(rawBeta, { stiffness: 200, damping: 26 });
+  const springGamma = useSpring(rawGamma, { stiffness: 200, damping: 26 });
 
-  const springBeta = useSpring(rawBeta, { stiffness: 120, damping: 20 });
-  const springGamma = useSpring(rawGamma, { stiffness: 120, damping: 20 });
-
-  // Map pitch & roll degrees to 3D rotation angles
   const rotateX = useTransform(springBeta, [-45, 45], [maxTilt, -maxTilt]);
   const rotateY = useTransform(springGamma, [-45, 45], [-maxTilt, maxTilt]);
 
-  useEffect(() => {
-    let gyroTriggered = false;
-
-    const handleOrientation = (e: DeviceOrientationEvent) => {
-      if (e.beta !== null && e.gamma !== null) {
-        gyroTriggered = true;
-        setHasGyro(true);
-        // Normalize typical holding posture (around 45 deg pitch)
-        const calibratedBeta = Math.max(-45, Math.min(45, (e.beta || 0) - 45));
-        const calibratedGamma = Math.max(-45, Math.min(45, e.gamma || 0));
-
-        rawBeta.set(calibratedBeta);
-        rawGamma.set(calibratedGamma);
-      }
-    };
-
-    // On mobile devices (< 640px), skip continuous gyro polling to conserve GPU/battery
-    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 640;
-    if (isMobileViewport) {
-      setHasGyro(false);
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
       return;
     }
+    const target = e.currentTarget;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    if (typeof window !== 'undefined' && 'DeviceOrientationEvent' in window) {
-      window.addEventListener('deviceorientation', handleOrientation, true);
-    } else {
-      setIsSupported(false);
-    }
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      const rect = target.getBoundingClientRect();
+      const localX = clientX - rect.left;
+      const localY = clientY - rect.top;
+      const xPct = localX / rect.width - 0.5;
+      const yPct = localY / rect.height - 0.5;
 
-    // Timeout fallback if no orientation event fires (e.g. desktop or iOS permissions)
-    const timeout = setTimeout(() => {
-      if (!gyroTriggered) {
-        setHasGyro(false);
+      rawGamma.set(xPct * 45);
+      rawBeta.set(-yPct * 45);
+
+      if (cardRef.current) {
+        cardRef.current.style.setProperty('--glow-x', `${localX}px`);
+        cardRef.current.style.setProperty('--glow-y', `${localY}px`);
       }
-    }, 1200);
-
-    return () => {
-      window.removeEventListener('deviceorientation', handleOrientation, true);
-      clearTimeout(timeout);
-    };
-  }, [rawBeta, rawGamma]);
-
-  // Desktop mouse parallax
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (hasGyro) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
-
-    rawGamma.set(xPct * 45);
-    rawBeta.set(-yPct * 45);
+    });
   };
 
   const handleMouseLeave = () => {
-    if (hasGyro) return;
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
     rawBeta.set(0);
     rawGamma.set(0);
-  };
-
-  // Impulsive Haptic Press Feedback (Safe on mobile page scroll)
-  const handleMouseDown = () => {
-    if (!enableHapticSquish) return;
-    setIsPressed(true);
-  };
-
-  const handleMouseUp = () => {
-    if (!enableHapticSquish) return;
-    setIsPressed(false);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (!enableHapticSquish) return;
-    const touch = e.touches[0];
-    touchStartPos.current = { x: touch.clientX, y: touch.clientY };
-    setIsPressed(true);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!touchStartPos.current) return;
-    const touch = e.touches[0];
-    const diffX = Math.abs(touch.clientX - touchStartPos.current.x);
-    const diffY = Math.abs(touch.clientY - touchStartPos.current.y);
-
-    // If user is scrolling the page, cancel squish state and don't trigger haptic
-    if (diffX > 10 || diffY > 10) {
-      setIsPressed(false);
-      touchStartPos.current = null;
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (isPressed && enableHapticSquish) {
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-        try {
-          navigator.vibrate(12);
-        } catch (_) {}
-      }
-    }
-    setIsPressed(false);
-    touchStartPos.current = null;
   };
 
   return (
@@ -140,49 +68,33 @@ export const GyroTiltCard: React.FC<GyroTiltCardProps> = ({
       className="w-full h-full"
     >
       <motion.div
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.97, y: 2 }}
-        transition={{
-          type: 'spring',
-          stiffness: 450,
-          damping: 24,
-          mass: 0.7,
-        }}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onTouchCancel={handleTouchEnd}
+        ref={cardRef}
         style={{
           rotateX,
           rotateY,
-          transformStyle: 'preserve-3d',
         }}
-        className={`relative select-none rounded-2xl border transition-all duration-150 h-full flex flex-col justify-between ${
-          isPressed
-            ? 'bg-slate-50 dark:bg-[#0a0d14] border-blue-500/60 shadow-inner ring-2 ring-blue-500/20'
-            : 'bg-white dark:bg-[#0f121a] border-slate-200 dark:border-slate-800/90 shadow-md hover:shadow-xl hover:border-slate-300 dark:hover:border-slate-700'
-        } ${className}`}
+        className={`group/tilt relative select-none rounded-2xl border bg-white dark:bg-[#0f121a] border-slate-200/90 dark:border-slate-800/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.28)] hover:border-blue-500/45 dark:hover:border-cyan-400/45 hover:shadow-[0_4px_12px_rgba(37,99,235,0.08)] dark:hover:shadow-[0_4px_12px_rgba(34,211,238,0.1)] transition-[border-color,box-shadow,background-color] duration-300 h-full flex flex-col justify-between ${className}`}
       >
-        {/* Subtle dynamic sheen reflection */}
-        <motion.div
-          style={{
-            transform: 'translateZ(10px)',
-            opacity: isPressed ? 0.2 : 0.6,
-          }}
-          className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-tr from-transparent via-white/15 dark:via-cyan-500/5 to-transparent transition-opacity duration-150"
-        />
-
-        {/* Tactile Z-depth cushion glow */}
+        {/* Subtle glass surface sheen */}
         <div
-          className={`pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-150 ${
-            isPressed ? 'opacity-100 bg-gradient-to-b from-blue-500/10 to-transparent' : 'opacity-0'
-          }`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/70 via-transparent to-blue-50/20 dark:from-white/[0.04] dark:via-transparent dark:to-cyan-400/[0.03]"
         />
 
-        {/* 3D Elevated Layer Content */}
-        <div style={{ transform: 'translateZ(20px)' }} className="relative z-10 w-full h-full flex flex-col justify-between">
+        {/* Cursor-tracking hover radial glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover/tilt:opacity-100 transition-opacity duration-300 bg-[radial-gradient(420px_circle_at_var(--glow-x,50%)_var(--glow-y,50%),rgba(37,99,235,0.10),transparent_70%)] dark:bg-[radial-gradient(420px_circle_at_var(--glow-x,50%)_var(--glow-y,50%),rgba(34,211,238,0.12),transparent_70%)]"
+        />
+
+        {/* Top-edge specular highlight on hover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/60 dark:via-cyan-400/60 to-transparent opacity-0 group-hover/tilt:opacity-100 transition-opacity duration-300"
+        />
+
+        {/* Card Content */}
+        <div className="relative z-10 w-full h-full flex flex-col justify-between">
           {children}
         </div>
       </motion.div>

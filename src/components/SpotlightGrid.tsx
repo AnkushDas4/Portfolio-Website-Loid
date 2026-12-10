@@ -9,7 +9,7 @@ interface SpotlightGridProps {
 export const SpotlightGrid: React.FC<SpotlightGridProps> = ({
   children,
   className = '',
-  gridSize = 36,
+  gridSize = 24,
 }) => {
   return (
     <div
@@ -18,31 +18,18 @@ export const SpotlightGrid: React.FC<SpotlightGridProps> = ({
           '--grid-size': `${gridSize}px`,
         } as React.CSSProperties
       }
-      className={`relative min-h-screen w-full overflow-hidden ${className}`}
+      className={`relative min-h-screen w-full overflow-x-clip ${className}`}
     >
-      {/* Subtle Ambient Grid Overlay (Fixed Viewport) */}
+      {/* Centered 24px Blueprint Grid Overlay */}
       <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-40 dark:opacity-20 transition-opacity duration-300"
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-blueprint-grid"
         style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px)
-          `,
           backgroundSize: `var(--grid-size) var(--grid-size)`,
-        }}
-      />
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-0 dark:opacity-15 transition-opacity duration-300"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)
-          `,
-          backgroundSize: `var(--grid-size) var(--grid-size)`,
+          backgroundPosition: 'center top',
         }}
       />
 
-      {/* Page Content Wrapper */}
       <div className="relative z-10 w-full">{children}</div>
     </div>
   );

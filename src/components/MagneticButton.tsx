@@ -15,8 +15,8 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   children,
   onClick,
   className = '',
-  maxDistance = 15,
-  pullFactor = 0.35,
+  maxDistance = 4,
+  pullFactor = 0.12,
   ariaLabel,
 }) => {
   const ref = useRef<HTMLButtonElement | null>(null);
@@ -24,12 +24,16 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // Snappy, playful magnetic spring physics
-  const springX = useSpring(x, { stiffness: 380, damping: 14, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 380, damping: 14, mass: 0.5 });
+  // Subtle, critically damped spring so buttons feel responsive without aggressive pulling
+  const springX = useSpring(x, { stiffness: 260, damping: 26, mass: 0.6 });
+  const springY = useSpring(y, { stiffness: 260, damping: 26, mass: 0.6 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!ref.current) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -37,7 +41,6 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     const deltaX = (e.clientX - centerX) * pullFactor;
     const deltaY = (e.clientY - centerY) * pullFactor;
 
-    // Constrain maximum translation offset
     const clampedX = Math.max(-maxDistance, Math.min(maxDistance, deltaX));
     const clampedY = Math.max(-maxDistance, Math.min(maxDistance, deltaY));
 
@@ -54,7 +57,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     sound.playClickSound();
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
       try {
-        navigator.vibrate(15);
+        navigator.vibrate(12);
       } catch (_) {}
     }
     if (onClick) onClick();
@@ -71,13 +74,13 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         x: springX,
         y: springY,
       }}
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.85 }}
+      whileHover={{ scale: 1.015 }}
+      whileTap={{ scale: 0.98 }}
       transition={{
         type: 'spring',
-        stiffness: 450,
-        damping: 12,
-        mass: 0.4,
+        stiffness: 350,
+        damping: 26,
+        mass: 0.5,
       }}
       aria-label={ariaLabel}
       className={`cursor-pointer select-none ${className}`}

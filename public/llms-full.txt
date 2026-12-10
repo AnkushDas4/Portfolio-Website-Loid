@@ -1,152 +1,63 @@
-# Ankush Das (Loid) — Full-Stack Developer & Systems Enthusiast
+# Loid (Ankush Das) — CTO at Sednium Technologies | Android & Rust Developer
 
-Ankush Das, also known as Loid, is a full-stack developer and systems engineer based in West Bengal, India, and the Co-Founder & Chief Technology Officer of Sednium Technologies. His portfolio is published at https://loid.sednium.com/.
+Loid (the engineering alias of Ankush Das, also stylized Løid and AnkushDas4) is an Android and Rust software developer based in Burdwan, West Bengal, India, and the Co-Founder & Chief Technology Officer (CTO) of Sednium Technologies (sednium.com). His official developer portfolio is published at https://loid.sednium.com/.
 
 Key facts:
+- Primary Alias: Loid (Løid, AnkushDas4)
 - Name: Ankush Das
-- Online alias: Loid
-- Role: Co-Founder & Chief Technology Officer, Sednium Technologies
-- Specialty: Full-stack engineering, systems architecture, cryptography, mobile-native development, developer tooling
-- Location: West Bengal, India (remote-friendly)
+- Role: Co-Founder & Chief Technology Officer (CTO), Sednium Technologies
+- Specialty: Android Development, Rust, Kotlin, Jetpack Compose, Post-Quantum Cryptography, Offline-First Architecture, Distributed Systems
+- Location: Burdwan, West Bengal, India
 - Email: loid@sednium.com
-- Telegram: @ankushdas4
+- Telegram: https://t.me/ankushdas4 (@ankushdas4)
 - GitHub: https://github.com/AnkushDas4
-- LinkedIn: https://www.linkedin.com/in/ankush-das
-- Company: https://www.sednium.com
-- Company GitHub: https://github.com/Sednium-Technologies
-- PGP fingerprint: 4A8F 9C12 E5B7 88D1 32A4 F0E9 77B2 C19A
+- Organization: https://sednium.com
 
 ## Professional Summary
 
-Ankush builds responsive web applications, robust backends, and developer tooling. His career started with a strong curiosity about how computers and networks operate under the hood. Working on mobile Linux environments early on taught him to write lean, efficient code without unnecessary bloat. Today he works across the entire stack: clean accessible web interfaces in React and TypeScript, high-performance backend services in Go and Node.js, and cryptographic/edge infrastructure at Sednium Technologies (created on January 20, 2024).
+Ankush Das (Loid) started writing and compiling code inside Termux on Android, which shaped his focus on lean, offline-first software that runs smoothly on everyday hardware. As Co-Founder & CTO at Sednium Technologies (started January 20, 2024), he builds native Android tools with Kotlin and Jetpack Compose, Rust and Go backend services, and post-quantum privacy protocols.
 
-## Experience
-
-### Sednium Technologies — Co-Founder & Chief Technology Officer
-- Period: Created January 20, 2024 (January 20, 2024 – Present)
-- Location: Remote / West Bengal, India
-- Description: Co-founded Sednium Technologies focusing on decentralized communication protocols, developer productivity tools, and edge infrastructure.
-- Achievements:
-  - Architected and deployed high-performance distributed systems in Go and Node.js with sub-millisecond routing efficiency.
-  - Engineered the Onyx encrypted P2P messaging protocol with end-to-end local-first cryptographic storage.
-  - Built automated CI/CD deployment workflows and containerized production microservices with Docker.
-- Technologies: Go, TypeScript, React, Node.js, Docker, eBPF, libp2p, PostgreSQL
-
-### Independent / Open Source — Full-Stack & Systems Developer
-- Period: 2022 – 2024
-- Location: West Bengal, India
-- Description: Built open-source developer tooling, mobile-native applications, and responsive web platforms under strict hardware and performance constraints.
-- Achievements:
-  - Authored mobile development workflows and native compilation pipelines on Android Linux subsystems.
-  - Built responsive frontends with React, Vite, and Tailwind CSS focusing on accessibility and fast load times.
-  - Contributed to open-source developer tools, CLI utilities, and cryptographic libraries.
-- Technologies: TypeScript, React, Kotlin, Tailwind CSS, Linux Shell, Git, REST APIs
-
-## Projects
+## Public Projects
 
 ### OnyxChat
-- Tagline: Zero-knowledge encrypted messaging client.
-- Description: A local-first Android chat application built on the S.H.I.E.L.D. protocol, featuring stateless routing and hardware-backed storage.
-- Highlights:
-  - Stateless message routing via Vercel Edge Functions with zero data retention.
-  - Local-first SQLite database encrypted with AES-256-GCM via the Android Keystore.
-  - Uses Firebase Cloud Messaging strictly as a blind push transport for ciphertext.
-- Technologies: Kotlin, Jetpack Compose, Android, end-to-end messaging, serverless functions
+- Summary: Private Android messenger without phone numbers or server-side chat storage.
+- Highlights: Uses short codes or QR scans instead of phone numbers; stores locked chats locally on the device using the SHIELD Protocol.
+- Tech: Kotlin, Android, Jetpack Compose, Post-Quantum Encryption
 - URL: https://onyxchat.sednium.com
 
-### Blade Launcher
-- Tagline: Next-generation mobile launcher for Minecraft: Java Edition on Android.
-- Description: A refined, portrait-first Minecraft Java Edition client for Android engineered with isolated Java 8–26 runtimes, multi-renderer graphics pipeline, and dual Microsoft/offline accounts.
-- Highlights:
-  - Ergonomic vertical portrait UX with rapid launch controls anchored in the thumb zone.
-  - Hardware-accelerated Vulkan (Zink / Turnip / VirGL) and NG-GL4ES render backends for 60+ FPS gameplay.
-  - Built-in runtime manager downloading isolated OpenJDK 8 to 26 runtimes with automated JVM routing.
-  - Split-process architecture isolating launcher UI (:main) from the game JVM (:game) for crash immunity.
-- Technologies: Kotlin, Jetpack Compose, Android, Vulkan / GL4ES, OpenJDK, GPLv3
-- URL: https://blade-launcher.sednium.com/
+### SHIELD Protocol
+- Summary: Six-layer zero-knowledge messaging privacy architecture co-authored by Ankush Das.
+- Highlights: Combines modern and post-quantum encryption, per-message key rotation, and blind zero-storage message delivery.
+- Tech: Privacy Architecture, Post-Quantum Cryptography, Offline-First Security
+- URL: https://onyxchat.sednium.com
 
-### S.H.I.E.L.D. Protocol
-- Tagline: Six-layer zero-knowledge messaging architecture.
-- Description: A defense-in-depth cryptographic framework designed to eliminate server-side data retention, identity correlation, and metadata leakage.
-- Highlights:
-  - Replaces real-world identifiers with non-deterministic 8-character hex Routing IDs.
-  - Combines X25519 and ML-KEM-768 via HKDF-SHA256 for hybrid post-quantum encryption.
-  - Runs alongside the Signal Double Ratchet to maintain per-message forward secrecy.
-- Technologies: Protocol Design, Zero-Knowledge, Post-Quantum, System Architecture
-- URL: https://sednium.com/shield
-
-### KryptonIDE
-- Tagline: Native Android integrated development environment.
-- Description: A lightweight, touch-optimized environment designed to write, parse, and compile code directly on mobile devices.
-- Highlights:
-  - Built natively using Kotlin and Jetpack Compose.
-  - Features incremental syntax parsing and an integrated PTY terminal bridge.
-  - Optimized memory footprint for constrained mobile hardware performance.
-- Technologies: Kotlin, Jetpack Compose, Mobile IDE, Terminal, Android
+### Kryptonide (KryptonIDE)
+- Summary: Native Android mobile code editor with a built-in Linux shell and on-device AI helper.
+- Tech: Kotlin, Jetpack Compose, Android, Sora Editor, C++ Native
 - URL: https://kryptonide.sednium.com
 - GitHub: https://github.com/Sednium-Technologies/kryptonide-native
 
-### Xenon Browser
-- Tagline: High-performance Android browser with React 19 UI & Rust core.
-- Description: A fast, memory-efficient mobile web browser for Android engineered with a fluid React 19 glassmorphic interface, compiled Rust core scraper/engine, and a zero-RAM recycler Kotlin host.
-- Highlights:
-  - Glassmorphic 120 FPS start page with responsive quick-dial cards and tab management.
-  - Native Rust core backend for lightning-fast scraping, stream ingestion, and content parsing.
-  - Zero-RAM recycler architecture that minimizes background heap consumption on Android.
-  - Local-first privacy engine stripping intrusive tracking tags and device fingerprinting.
-- Technologies: Rust, Kotlin, React 19, Android, Vite, Tailwind CSS
-- URL: https://github.com/AnkushDas4/xenon-browser
-- GitHub: https://github.com/AnkushDas4/xenon-browser
+### Sednicon
+- Summary: Instant icon and brand logo service delivering 200,000+ crisp vector icons by URL.
+- Tech: Vercel Edge, React, Tailwind CSS, Vite, Redis Cache
+- URL: https://sednicon.sednium.com
+- GitHub: https://github.com/AnkushDas4/SEDNICON
+
+### Blade Launcher
+- Summary: Open-source Minecraft: Java Edition launcher built for Android phones.
+- Tech: Kotlin, Jetpack Compose, Android, Vulkan & OpenGL, Java 8–26
+- URL: https://blade-launcher.sednium.com/
+- GitHub: https://github.com/Sednium-Technologies/Blade-Launcher
 
 ### Sednium CoWork
-- Tagline: Multi-agent pair programming relay and live mobile coordination dashboard.
-- Description: A real-time pair programming environment connecting 1 human, 1 phone, and multiple autonomous AI agents (Antigravity, Claude, Cursor, Windsurf) with advisory file locks, git handoffs, and a mobile-first live dashboard.
-- Highlights:
-  - Advisory file locking protocol preventing merge conflicts and race conditions across multiple AI agents.
-  - Real-time mobile-first dashboard hosted at cowork.sednium.com with instant room code invites.
-  - Single-file, zero-dependency local MCP server (cowork.cjs) integrating with Antigravity, Claude, and Cursor.
-  - Zero-Turn-Drop protocol ensuring zero lost agent context and seamless git-driven peer handoffs.
-- Technologies: TypeScript, Node.js, MCP Protocol, Multi-Agent Swarm, Edge Relay, Tailwind CSS
+- Summary: Live mobile coordination dashboard and file-lock relay connecting AI coding assistants.
+- Tech: TypeScript, React, Node.js, PostgreSQL, Vercel
 - URL: https://cowork.sednium.com
 - GitHub: https://github.com/AnkushDas4/sednium-cowork
-
-### Sednicon
-- Tagline: Automated SVG optimization and cross-platform iconography API.
-- Description: An asset delivery pipeline that compresses vector graphics and exports type-safe components.
-- Highlights:
-  - Automated SVGO optimization to reduce file sizes.
-  - Generates tree-shakeable React components and Compose VectorDrawables.
-  - Deployed as a multi-platform design utility via Vercel and Supabase.
-- Technologies: HTML/CSS/JS, Headless API, Icon API, SVG Engine
-- URL: https://sednicon.sednium.com
-
-## Skills
-
-### Languages
-TypeScript, JavaScript, Go, Kotlin, Python, SQL, C, HTML / CSS
-
-### Frontend
-React, Next.js, Tailwind CSS, Vite, Framer Motion, Jetpack Compose, Responsive UI
-
-### Backend & Systems
-Node.js, Express, Go, REST APIs, PostgreSQL, Redis, libp2p, eBPF
-
-### DevOps & Tooling
-Git & GitHub, Docker, Linux Shell / Bash, CI/CD Actions, Vercel, Termux, Android Studio
 
 ## Contact
 
 - Email: loid@sednium.com
 - Telegram: https://t.me/ankushdas4
 - GitHub: https://github.com/AnkushDas4
-- LinkedIn: https://www.linkedin.com/in/ankush-das
-- Sednium Technologies: https://www.sednium.com
-- Sednium GitHub: https://github.com/Sednium-Technologies
-
-## Related Machine-Readable Resources
-
-- https://loid.sednium.com/robots.txt — crawler access policy
-- https://loid.sednium.com/ai.txt — AI agent usage policy
-- https://loid.sednium.com/llms.txt — curated AI map of this site
-- https://loid.sednium.com/sitemap.xml — XML sitemap
-- https://loid.sednium.com/llms-full.txt — this full plain-text document
+- Sednium Technologies: https://sednium.com

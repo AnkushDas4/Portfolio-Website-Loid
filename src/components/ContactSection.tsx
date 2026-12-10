@@ -63,7 +63,7 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
           {/* Direct Contact Links */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6">
-            <div className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#0f121a] border border-slate-200 dark:border-slate-800/90 shadow-sm space-y-4 sm:space-y-5">
+            <div className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#0f121a] border border-slate-200/90 dark:border-slate-800/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.28)] space-y-4 sm:space-y-5">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Direct Channels
               </h3>
@@ -118,17 +118,17 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#0f121a]/60 border border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-500 space-y-1 sm:space-y-1.5">
-              <div className="font-semibold text-slate-700 dark:text-slate-300">
-                Location & Timezone
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-[#0f121a]/75 border border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 space-y-1 sm:space-y-1.5">
+              <div className="font-semibold text-slate-800 dark:text-slate-200">
+                Location &amp; Timezone
               </div>
               <div>{PORTFOLIO_DATA.personal.location} (UTC+5:30)</div>
-              <div>Direct mail client support: Click send to launch mailto.</div>
+              <div>Click send to open a pre-filled draft in your email app.</div>
             </div>
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 p-5 sm:p-7 md:p-8 rounded-2xl bg-white dark:bg-[#0f121a] border border-slate-200 dark:border-slate-800/90 shadow-sm">
+          <div className="lg:col-span-7 p-5 sm:p-7 md:p-8 rounded-2xl bg-white dark:bg-[#0f121a] border border-slate-200/90 dark:border-slate-800/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.28)]">
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -221,7 +221,7 @@ export const ContactSection: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors shadow-sm disabled:opacity-60 cursor-pointer min-h-[48px]"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 font-bold text-sm transition-colors shadow-sm disabled:opacity-60 cursor-pointer min-h-[48px]"
               >
                 {isSubmitting ? (
                   <>
@@ -235,7 +235,7 @@ export const ContactSection: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <span>Send Message (mailto)</span>
+                    <span>Send Message</span>
                     <Send className="w-3.5 h-3.5" />
                   </>
                 )}

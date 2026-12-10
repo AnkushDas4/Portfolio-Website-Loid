@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Briefcase, ExternalLink, Calendar, MapPin } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
@@ -24,21 +23,20 @@ export const ExperienceTimeline: React.FC = () => {
         {/* Chronological List with Spacious Responsive Layout */}
         <div className="space-y-10 sm:space-y-14">
           {PORTFOLIO_DATA.experience.map((exp, idx) => (
-            <motion.div
+            <div
               key={exp.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.1 }}
-              className="relative pl-6 sm:pl-8 md:pl-10 border-l border-slate-200 dark:border-slate-800"
+              className="group relative pl-6 sm:pl-8 md:pl-10 border-l border-slate-200 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-cyan-500/50 transition-colors duration-200"
             >
               {/* Timeline Bullet */}
-              <div className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0b0d13]" />
+              <div className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-cyan-400 ring-4 ring-[#fafafa] dark:ring-[#0b0d13] transition-transform duration-200 group-hover:scale-125" />
 
               {/* Header */}
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2 mb-2">
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  {exp.role}
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-baseline gap-2">
+                  <span className="font-mono text-xs text-blue-600 dark:text-cyan-400 font-semibold">
+                    [{String(idx + 1).padStart(2, '0')}]
+                  </span>
+                  <span>{exp.role}</span>
                 </h3>
                 <div className="flex items-center gap-1.5 text-xs text-slate-500 font-mono">
                   <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -94,7 +92,7 @@ export const ExperienceTimeline: React.FC = () => {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

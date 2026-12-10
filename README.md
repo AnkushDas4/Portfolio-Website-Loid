@@ -1,229 +1,118 @@
-# Løid — Ankush Das · CTO & Systems Architect Portfolio
+# Loid (Ankush Das) — Developer & CTO Portfolio
 
-Official high-performance executive portfolio of **Ankush Das (Løid)**, Co-Founder & Chief Technology Officer at **Sednium Technologies**.
+Official developer portfolio of **Ankush Das (Loid / Løid)**, Co-Founder & Chief Technology Officer at **Sednium Technologies**, based in Burdwan, West Bengal, India.
 
-> **Live site:** [https://loid.sednium.com/](https://loid.sednium.com/)  
-> **Repository:** [github.com/AnkushDas4/Loid](https://github.com/AnkushDas4/Loid)
-
-A modern, single-page portfolio built with **React 19 + TypeScript + Vite**, featuring a custom glassmorphism design system, interactive animations, a direct contact workflow, and a full **SEO & AI-discovery layer**.
-
----
-
-## 📖 Table of Contents
-
-- [✨ Highlights](#-highlights)
-- [📦 Flagship Projects](#-flagship-projects)
-- [🧰 Tech Stack](#-tech-stack)
-- [📁 Project Structure](#-project-structure)
-- [🚀 Getting Started](#-getting-started)
-- [📜 Available Scripts](#-available-scripts)
-- [🔌 Contact API](#-contact-api)
-- [🤖 SEO & AI Discovery](#-seo--ai-discovery)
-- [🌐 Deployment](#-deployment)
-- [♿ Accessibility & Performance](#-accessibility--performance)
-- [📬 Contact & Comms](#-contact--comms)
+- **Live:** [https://loid.sednium.com/](https://loid.sednium.com/)
+- **GitHub:** [github.com/AnkushDas4](https://github.com/AnkushDas4)
+- **Organization:** [sednium.com](https://sednium.com)
 
 ---
 
-## ✨ Highlights
+## Overview
 
-- **Executive layout** — Hero, Experience, Projects, Skills, About, and Contact sections in a clean, focused single-page flow.
-- **Obsidian Glassmorphism design system** — dark/light theme with Tailwind CSS, blur surfaces, border glows, and brand-blue accents.
-- **Framer Motion animations** — 60 FPS springs, scroll-observed reveals, layout transitions, and hover/tap micro-interactions.
-- **Magnetic buttons** — proximity-driven cursor pull on CTAs and interactive controls.
-- **Custom cursor** — sleek desktop-only cursor with hover and click states (hidden on touch devices).
-- **Web Audio micro-interactions** — synthesized haptic blips, clicks, and activation hums via the Web Audio API (`src/utils/audio.ts`).
-- **Interactive card demos** — a curated library of animated UI primitives (glassmorphism, gyro tilt, magnetic, spotlight, outline draw, swipe reveal, border beam, haptic press).
-- **Responsive navigation** — sticky/frosted header, smooth anchor scrolling with header offset, and an animated mobile drawer.
-- **Direct contact workflow** — form backed by a serverless endpoint plus one-click Email, Telegram, and Phone links.
-- **Robust SEO** — canonical URL, Open Graph/Twitter social cards, and JSON-LD structured data.
-- **AI-ready content** — `robots.txt`, `ai.txt`, `llms.txt`, `llms-full.txt`, and `sitemap.xml` for crawlers and LLM agents.
-- **Accessible by default** — skip-to-content link, clear focus states, semantic landmarks, and `aria-label`s on icon controls.
+Single-page developer portfolio built with **React 19, TypeScript, Vite, and Tailwind CSS**.
+
+- **Interactive Sections** — Hero with ASCII wordmark and role ticker, Live Node Status (IST clock and edge RTT), Experience Timeline, Shipped Software cards, interactive Skills & Stack proficiency chips, About Me, and Contact form.
+- **Architecture & Dependency Inspection** — Per-project architecture modals, interactive live site previews, and a full-stack dependency graph explorer.
+- **Motion & Audio FX** — Framer Motion + Anime.js micro-interactions, optional Web Audio synthesizer sound effects, dark/light theme toggle, and a desktop custom cursor.
+- **SEO & Discovery Layer** — Canonical tags, Open Graph & Twitter Cards, Schema.org JSON-LD (`Person`, `WebSite`, `ProfilePage`, `FAQPage`, `ItemList`), `<noscript>` fallback, `robots.txt`, `sitemap.xml`, `ai.txt`, `llms.txt`, and `llms-full.txt`.
 
 ---
 
-## 📦 Flagship Projects
+## Shipped Software
 
-| Project | What it is | Link |
+| Project | Summary | Link |
 | --- | --- | --- |
-| **OnyxChat** | Local-first Android encrypted messaging client built on the S.H.I.E.L.D. protocol, with stateless routing and hardware-backed storage. | [onyxchat.sednium.com](https://onyxchat.sednium.com) |
-| **Blade Launcher** | Next-generation mobile launcher for Minecraft: Java Edition on Android with isolated Java 8–26 runtimes and multi-renderer graphics. | [blade-launcher.sednium.com](https://blade-launcher.sednium.com/) |
-| **S.H.I.E.L.D. Protocol** | Six-layer zero-knowledge messaging architecture using hybrid post-quantum cryptography and per-message forward secrecy. | [sednium.com/shield](https://sednium.com/shield) |
-| **KryptonIDE** | Native Android IDE with incremental syntax parsing and an integrated PTY terminal bridge, optimized for constrained hardware. | [kryptonide.sednium.com](https://kryptonide.sednium.com) |
-| **Sednicon** | Automated SVG optimization and cross-platform iconography delivery API. | [sednicon.sednium.com](https://sednicon.sednium.com) |
+| **OnyxChat** | Offline-first encrypted P2P & mobile messenger with zero phone-number signups. | [onyxchat.sednium.com](https://onyxchat.sednium.com) |
+| **Blade Launcher** | Open-source Minecraft: Java Edition launcher for Android with portrait controls and Java 8–26 runtimes. | [blade-launcher.sednium.com](https://blade-launcher.sednium.com/) |
+| **S.H.I.E.L.D. Protocol** | Six-layer privacy architecture with post-quantum ML-KEM-768 encryption and per-message key rotation. | [onyxchat.sednium.com](https://onyxchat.sednium.com) |
+| **Kryptonide** | Native Android code editor powered by Kotlin, Jetpack Compose, Sora Editor, built-in shell, and local AI. | [kryptonide.sednium.com](https://kryptonide.sednium.com) |
+| **Sednium CoWork** | Live mobile coordination dashboard and file-lock relay connecting AI coding assistants. | [cowork.sednium.com](https://cowork.sednium.com) |
+| **Sednicon** | Instant SVG icon and brand logo service delivering 200,000+ icons by URL. | [sednicon.sednium.com](https://sednicon.sednium.com) |
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
-| Layer | Tools |
-| --- | --- |
-| **UI** | React 19, TypeScript, Vite 6, Tailwind CSS |
-| **Animation** | Framer Motion (springs, layout transitions, scroll reveals) |
-| **Icons** | Lucide React |
-| **Audio** | Web Audio API synthesizer |
-| **Styling** | Tailwind CSS + custom Obsidian Glassmorphism design system |
-| **Contact backend** | Python serverless handler (`api/contact.py`) + Gmail SMTP |
-| **SEO / AI** | JSON-LD, Open Graph, Twitter Cards, `robots.txt`, `sitemap.xml`, `ai.txt`, `llms.txt`, `llms-full.txt` |
+- **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS, Framer Motion, Anime.js, Lucide React
+- **Audio & Fonts:** Web Audio API (`src/utils/audio.ts`), Plus Jakarta Sans, JetBrains Mono, JetBrains Box Drawing
+- **SEO & AI Discovery:** JSON-LD, Open Graph, Twitter Cards, `robots.txt`, `sitemap.xml`, `ai.txt`, `llms.txt`, `llms-full.txt`
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
-Loid/
-├── api/
-│   └── contact.py              # Vercel serverless contact endpoint
-├── public/                     # Served as-is at the site root
-│   ├── robots.txt              # Crawler access policy (search + AI bots)
-│   ├── sitemap.xml             # XML sitemap
-│   ├── ai.txt                  # AI-crawler agent policy manifest
-│   ├── llms.txt                # Curated map for language models
-│   ├── llms-full.txt           # Full plain-text content for deep ingestion
-│   └── og-image.png            # 1200×630 social share card
+.
+├── public/
+│   ├── fonts/                        # Self-hosted JetBrains Box Drawing font
+│   ├── robots.txt                    # Search & AI crawler directives
+│   ├── sitemap.xml                   # Canonical XML sitemap
+│   ├── ai.txt                        # AI agent policy manifest
+│   ├── llms.txt                      # Summary map for language models
+│   ├── llms-full.txt                 # Extended context document for LLMs
+│   ├── og-image.png                  # 1200x630 Open Graph preview image
+│   └── sednium-logo.png              # Organization emblem
 ├── src/
-│   ├── components/             # Sections, nav, cursor, and reusable UI
-│   │   └── demos/              # Animated card primitives
+│   ├── components/                   # Sections, navbar, footer, modals, cards, audio/theme controls
 │   ├── data/
-│   │   └── portfolioData.ts    # Single source of truth for content
+│   │   ├── portfolioData.ts          # Portfolio bio, experience, projects, skills, and about copy
+│   │   └── dependencyGraphData.ts    # Nodes and edges for the tech dependency graph modal
 │   ├── utils/
-│   │   └── audio.ts            # Web Audio synthesizer
-│   ├── App.tsx                 # App shell + theme state
-│   ├── main.tsx                # React entry point
-│   └── index.css               # Global styles
-├── index.html                  # Metadata, fonts, JSON-LD, noscript fallback
+│   │   ├── audio.ts                  # Web Audio API micro-interaction synthesizer
+│   │   ├── projectLinks.ts           # Safe external link & URL validation helpers
+│   │   ├── skillProficiency.ts       # Skill proficiency levels & details
+│   │   └── portfolioInteractions.test.ts
+│   ├── App.tsx                       # Main application layout & theme persistence
+│   ├── main.tsx                      # React entry point
+│   └── index.css                     # Tailwind directives & custom utilities
+├── index.html                        # Head metadata, JSON-LD graphs, and noscript fallback
 ├── package.json
-├── vite.config.ts
-└── tailwind.config.js
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.ts
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js 20+**
-- **npm 10+**
+- Node.js 20+
+- npm 10+
 
-### Setup
+### Local Development
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/AnkushDas4/Loid.git
 cd Loid
-
-# 2. Install dependencies
 npm install
-
-# 3. Start the dev server (http://localhost:3000)
 npm run dev
 ```
 
-The Vite dev server is bound to `0.0.0.0` (host: `true`), so it works with container/sandbox previews.
+Runs Vite on `http://localhost:3000`.
 
-### Production build
+### Scripts
 
-```bash
-npm run build       # Outputs to dist/
-npm run preview     # Preview the production build locally
-```
-
----
-
-## 📜 Available Scripts
-
-| Script | Description |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Vite dev server on port `3000` |
-| `npm run build` | Type-check and build for production into `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run dev` | Start development server on port `3000` |
+| `npm run build` | Build production bundle to `dist/` |
+| `npm run lint` | Run TypeScript type checks (`tsc --noEmit`) |
+| `npm run preview` | Preview the production build locally |
 
 ---
 
-## 🔌 Contact API
+## Contact
 
-The contact form posts to `POST /api/contact`, implemented by [`api/contact.py`](api/contact.py) (a Vercel-compatible serverless handler). It validates the payload and forwards it as an email over Gmail SMTP.
-
-### Request body
-
-```json
-{
-  "name": "Alex Rivers",
-  "email": "alex@example.com",
-  "subject": "Project inquiry",
-  "payload": "Hi Ankush, ..."
-}
-```
-
-### Server environment variables
-
-| Variable | Description |
-| --- | --- |
-| `SMTP_PASS` | Gmail app password for `loid.sednium@gmail.com` |
-| `GMAIL_APP_PASS` | Alias for `SMTP_PASS` (optional, used as fallback) |
-
-> Without a configured password the endpoint returns a clear `500` error; the UI then falls back to a `mailto:` link so visitors are never blocked.
+- **Email:** loid@sednium.com
+- **Telegram:** [@ankushdas4](https://t.me/ankushdas4)
+- **GitHub:** [github.com/AnkushDas4](https://github.com/AnkushDas4)
+- **Sednium Technologies:** [sednium.com](https://sednium.com) · [github.com/Sednium-Technologies](https://github.com/Sednium-Technologies)
 
 ---
 
-## 🤖 SEO & AI Discovery
+## License
 
-The site ships with a full machine-readable discovery layer:
-
-| File | Purpose |
-| --- | --- |
-| `robots.txt` | Explicit allow rules for search engines and major AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, etc.) |
-| `sitemap.xml` | Canonical XML sitemap with `lastmod`, `changefreq`, and `priority` |
-| `ai.txt` | Human/machine-readable AI agent policy: identity, allowed crawlers, permissions, and citation requirements |
-| `llms.txt` | Curated, token-efficient Markdown map of the portfolio for language models |
-| `llms-full.txt` | Full plain-text content snapshot for deep-context AI ingestion |
-| `og-image.png` | 1200×630 Open Graph / Twitter social card |
-
-`index.html` additionally provides a canonical URL, rich Open Graph + Twitter metadata, geo tags, and a JSON-LD `Person` / `Organization` / `WebSite` / `ItemList` graph for structured results.
-
----
-
-## 🌐 Deployment
-
-The app is configured for **Vercel** (or any static Vite host). Files in `public/` are copied verbatim to the deployment root, so the SEO/AI files are immediately reachable at `https://loid.sednium.com/robots.txt`, `/llms.txt`, etc.
-
-For the contact API, deploy `api/contact.py` as a serverless function on the same host and configure the `SMTP_PASS` environment variable.
-
----
-
-## ♿ Accessibility & Performance
-
-- Skip-to-content link with visible focus treatment.
-- Semantic landmarks (`header`, `main`, `footer`, section headings).
-- Keyboard-reachable icon controls with descriptive `aria-label`s.
-- Responsive `prefers-color-scheme` theme detection with persisted preference.
-- Static, dependency-light build with lazy interaction-friendly visuals.
-
----
-
-## 📬 Contact & Comms
-
-- **Email**: [loid@sednium.com](mailto:loid@sednium.com)
-- **Telegram**: [@ankushdas4](https://t.me/ankushdas4)
-- **Sednium Technologies**: [sednium.com](https://www.sednium.com) *(Created on January 20, 2024)*
-- **Personal GitHub**: [github.com/AnkushDas4](https://github.com/AnkushDas4)
-- **Sednium GitHub**: [github.com/Sednium-Technologies](https://github.com/Sednium-Technologies)
-- **LinkedIn**: [linkedin.com/in/ankush-das](https://www.linkedin.com/in/ankush-das)
-- **PGP Fingerprint**: `4A8F 9C12 E5B7 88D1 32A4 F0E9 77B2 C19A`
-
----
-
-## 📜 License
-
-All rights reserved. © Ankush Das. This repository is distributed for portfolio and professional purposes; no public license is granted unless explicitly stated by the author.
-
----
-
-## 🧾 Client Intake & Onboarding Page
-
-A dedicated onboarding form for Domain Procurement, DNS Setup & SEO Foundations clients (₹1.2k – ₹1.5k), served at `/domain-onboarding` (alias `/client-intake`).
-
-- **Code:** [`src/pages/ClientIntake.tsx`](src/pages/ClientIntake.tsx), [`src/components/intake/*`](src/components/intake/), rules & validators in [`src/utils/intake.ts`](src/utils/intake.ts).
-- **Architecture:** Zero-dependency client-side dispatch. Submissions instantly open the verified mail client (`mailto:loid@sednium.com`) with a formatted intake record, generate a reference tracking code, provide a one-click copy summary button, and offer Telegram/WhatsApp notification.
-- **Routing:** `vercel.json` rewrites both `/domain-onboarding` and `/client-intake` to `index.html` with `X-Robots-Tag: noindex, nofollow` to protect client privacy. Both paths are disallowed from public crawling in `robots.txt`.
+All rights reserved. © 2026 Ankush Das (Loid). Distributed for portfolio and informational purposes only.

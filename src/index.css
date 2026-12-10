@@ -1,14 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: 'JetBrains Box Drawing';
+  src: url('/fonts/jetbrains-box-drawing.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   section[id] {
@@ -16,10 +24,13 @@
   }
 
   body {
-    @apply bg-[#fafafa] text-slate-900 antialiased dark:bg-[#0b0d13] dark:text-slate-100 transition-colors duration-200;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    @apply bg-[#fafafa] text-slate-900 antialiased dark:bg-[#0b0d13] dark:text-slate-100;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 }
 
@@ -39,6 +50,10 @@
   html.custom-cursor-active [class*="cursor-"] {
     cursor: none !important;
   }
+
+  html.custom-cursor-active iframe {
+    cursor: auto !important;
+  }
 }
 
 /* Subtle modern scrollbar */
@@ -57,7 +72,7 @@
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #1e293b;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -65,7 +80,7 @@
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #334155;
 }
 
 /* Hide scrollbar utility */
@@ -77,24 +92,121 @@
   scrollbar-width: none;
 }
 
-/* Custom modern utilities */
+/* Centered 24px blueprint background grid */
 @layer utilities {
-  .bg-subtle-grid {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  .bg-blueprint-grid {
+    background-size: 24px 24px;
+    background-position: center top;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
   }
 
-  .dark .bg-subtle-grid {
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  .dark .bg-blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  }
+
+  .font-ascii {
+    font-family: 'JetBrains Box Drawing', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+  }
+
+  /* Isolated GPU compositor layer for navbar to prevent touchmove backdrop-filter freeze */
+  .navbar-gpu-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    will-change: transform, backdrop-filter;
+    isolation: isolate;
+    background-color: rgba(250, 250, 250, 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .dark .navbar-gpu-blur {
+    background-color: rgba(11, 13, 19, 0.82);
+  }
+
+  /* Seamless periodic shine sweep (background-size: 300%, animating 150% -> 0% shifts exact 1 period) */
+  .ascii-shine-text {
+    background-image: linear-gradient(
+      110deg,
+      #1d4ed8 0%,
+      #1d4ed8 35%,
+      #0284c7 43%,
+      #38bdf8 48%,
+      #e0f2fe 50%,
+      #38bdf8 52%,
+      #0284c7 57%,
+      #1d4ed8 65%,
+      #1d4ed8 100%
+    );
+    background-size: 300% 100%;
+    background-repeat: repeat-x;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: asciiShineLoop 4.2s linear infinite;
+    will-change: background-position;
+  }
+
+  .dark .ascii-shine-text {
+    background-image: linear-gradient(
+      110deg,
+      #3b82f6 0%,
+      #3b82f6 35%,
+      #06b6d4 43%,
+      #67e8f9 48%,
+      #ffffff 50%,
+      #67e8f9 52%,
+      #06b6d4 57%,
+      #3b82f6 65%,
+      #3b82f6 100%
+    );
+  }
+
+  .ascii-sednium-orange {
+    background-image: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #ea580c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .ascii-sednium-orange {
+    background-image: linear-gradient(90deg, #f97316 0%, #fb923c 55%, #f97316 100%);
+  }
+}
+
+@keyframes asciiShineLoop {
+  0% {
+    background-position: 150% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-shine-text {
+    animation: none;
+    background-position: 50% 50%;
   }
 }
 
 /* Clean text selection */
 ::selection {
-  background: rgba(59, 130, 246, 0.18);
+  background: rgba(37, 99, 235, 0.18);
+  color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(56, 189, 248, 0.22);
   color: inherit;
 }
