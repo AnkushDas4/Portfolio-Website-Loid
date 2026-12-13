@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight, Github, Globe, Mail, MapPin, Send } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { SEDNIUM_ASCII_LINES } from '../utils/asciiArtGeometry';
+import { AsciiArtWordmark } from './AsciiArtWordmark';
 import { CopyButton } from './CopyButton';
 import { sound } from '../utils/audio';
 
@@ -11,15 +13,6 @@ const FOOTER_NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
-
-const SEDNIUM_ASCII_ART = [
-  '███████╗███████╗██████╗ ███╗   ██╗██╗██╗   ██╗███╗   ███╗',
-  '██╔════╝██╔════╝██╔══██╗████╗  ██║██║██║   ██║████╗ ████║',
-  '███████╗█████╗  ██║  ██║██╔██╗ ██║██║██║   ██║██╔████╔██║',
-  '╚════██║██╔══╝  ██║  ██║██║╚██╗██║██║██║   ██║██║╚██╔╝██║',
-  '███████║███████╗██████╔╝██║ ╚████║██║╚██████╔╝██║ ╚═╝ ██║',
-  '╚══════╝╚══════╝╚═════╝ ╚═╝  ╚═══╝╚═╝ ╚═════╝ ╚═╝     ╚═╝',
-].join('\n');
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -63,14 +56,12 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="min-w-0 flex flex-col items-start">
-            <pre
-              role="img"
-              aria-label="Sednium Technologies"
-              style={{ lineHeight: 1.05 }}
-              className="font-ascii ascii-sednium-orange text-[6.5px] sm:text-[8.5px] md:text-[10px] font-bold tracking-normal whitespace-pre select-none m-0 overflow-hidden"
-            >
-              {SEDNIUM_ASCII_ART}
-            </pre>
+            <AsciiArtWordmark
+              lines={SEDNIUM_ASCII_LINES}
+              label="Sednium Technologies"
+              variant="sednium"
+              className="w-[225px] sm:w-[292px] md:w-[342px] max-w-full h-auto select-none"
+            />
             <div className="font-mono text-[9px] sm:text-[10px] font-medium tracking-[0.34em] text-slate-500 dark:text-slate-400 mt-1 uppercase select-none">
               TECHNOLOGIES
             </div>

@@ -5,6 +5,13 @@ import path from 'node:path';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { getSkillProficiency, SKILL_PERCENTAGES } from './skillProficiency';
 import { getExternalLinkProps, isValidHttpUrl } from './projectLinks';
+import {
+  ASCII_CELL_HEIGHT,
+  ASCII_CELL_WIDTH,
+  buildAsciiArtLayout,
+  LOID_ASCII_LINES,
+  SEDNIUM_ASCII_LINES,
+} from './asciiArtGeometry';
 
 test('every skill in PORTFOLIO_DATA has deterministic proficiency percentage and detail', () => {
   for (const category of PORTFOLIO_DATA.skills) {
@@ -68,6 +75,7 @@ test('Kryptonide project card uses lowercase ide branding', () => {
 
 test('index.html JSON-LD validates ProfilePage mainEntity without mainEntityOfPage', () => {
   const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.equal(html.includes('jetbrains-box-drawing.woff2'), false, 'index.html must not preload missing font file');
   const matches = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)];
   assert.equal(matches.length, 1, 'Expected a single unified JSON-LD script block');
 
@@ -86,4 +94,25 @@ test('index.html JSON-LD validates ProfilePage mainEntity without mainEntityOfPa
   assert.equal(mainEntity.name, 'Ankush Das');
   assert.equal(mainEntity['@id'], 'https://loid.sednium.com/#person');
   assert.equal('mainEntityOfPage' in mainEntity, false);
+});
+
+test('ASCII art wordmarks build uniform aligned rectangular SVG grids', () => {
+  for (const lines of [LOID_ASCII_LINES, SEDNIUM_ASCII_LINES]) {
+    const expectedCols = lines[0].length;
+    assert.equal(lines.every((l) => l.length === expectedCols), true, 'Every row must share identical column count');
+
+    const layout = buildAsciiArtLayout(lines);
+    assert.equal(layout.rows, 6);
+    assert.equal(layout.cols, expectedCols);
+    assert.equal(layout.width, expectedCols * ASCII_CELL_WIDTH);
+    assert.equal(layout.height, 6 * ASCII_CELL_HEIGHT);
+    assert.ok(layout.rects.length > 50);
+    assert.ok(layout.pathData.startsWith('M') && layout.pathData.endsWith('Z'));
+
+    for (const rect of layout.rects) {
+      assert.ok(rect.x >= -1 && rect.x + rect.width <= layout.width + 1);
+      assert.ok(rect.y >= -1 && rect.y + rect.height <= layout.height + 1);
+      assert.ok(rect.width > 0 && rect.height > 0);
+    }
+  }
 });

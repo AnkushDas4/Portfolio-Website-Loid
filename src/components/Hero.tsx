@@ -3,6 +3,8 @@ import { animate, svg } from 'animejs';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Github, Mail, MapPin, Send } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { LOID_ASCII_LINES } from '../utils/asciiArtGeometry';
+import { AsciiArtWordmark } from './AsciiArtWordmark';
 import { MagneticButton } from './MagneticButton';
 
 const ROLES = [
@@ -12,15 +14,6 @@ const ROLES = [
   'Zero-Knowledge Protocol Author',
   'Full-Stack & Systems Engineer',
 ];
-
-const LOID_ASCII_ART = [
-  '██╗      ██████╗ ██╗██████╗ ',
-  '██║     ██╔═══██╗██║██╔══██╗',
-  '██║     ██║   ██║██║██║  ██║',
-  '██║     ██║   ██║██║██║  ██║',
-  '███████╗╚██████╔╝██║██████╔╝',
-  '╚══════╝ ╚═════╝ ╚═╝╚═════╝ ',
-].join('\n');
 
 const heroItemVariants = {
   hidden: { opacity: 0, y: 12 },
@@ -80,14 +73,12 @@ export const Hero: React.FC = () => {
           variants={heroItemVariants}
           className="w-full flex justify-center sm:justify-start py-1 sm:py-2"
         >
-          <pre
-            role="img"
-            aria-label="Loid — Ankush Das developer wordmark"
-            style={{ lineHeight: 1.05 }}
-            className="font-ascii ascii-shine-text text-[13.5px] sm:text-[18px] md:text-[21px] font-bold tracking-normal whitespace-pre select-none m-0 text-left"
-          >
-            {LOID_ASCII_ART}
-          </pre>
+          <AsciiArtWordmark
+            lines={LOID_ASCII_LINES}
+            label="Loid — Ankush Das developer wordmark"
+            variant="loid"
+            className="w-[230px] sm:w-[304px] md:w-[352px] max-w-full h-auto select-none"
+          />
         </motion.div>
 
         {/* [2] Main Heading: Ankush Das (Loid) with Hand-Drawn SVG Underline */}
